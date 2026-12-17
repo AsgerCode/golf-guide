@@ -36,9 +36,9 @@
 
   /* ---------- tabs ---------- */
   .tabs { position: sticky; top: 0; z-index: 5; background: rgba(11,16,21,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-          border-bottom: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr); padding-top: env(safe-area-inset-top); }
+          border-bottom: 1px solid var(--line); display: grid; grid-template-columns: repeat(6, 1fr); padding-top: env(safe-area-inset-top); }
   .tabs button { font: inherit; background: none; border: 0; color: var(--muted); padding: .65rem .2rem .55rem; display: grid; justify-items: center; gap: .15rem;
-                 font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; position: relative; }
+                 font-size: .58rem; letter-spacing: .04em; text-transform: uppercase; cursor: pointer; position: relative; }
   .tabs .ico { width: 1.35rem; height: 1.35rem; stroke: currentColor; }
   .tabs button[aria-selected="true"] { color: var(--ink); }
   .tabs button[aria-selected="true"] .ico { stroke: var(--accent); }
@@ -88,6 +88,15 @@
   .leave p.lead { margin-top: .6rem; color: var(--text); }
   .group { font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 1.1rem 0 .55rem; }
 
+
+  .rules { display: grid; gap: .6rem; }
+  .rules .rule { display: grid; grid-template-columns: 1.9rem 1fr; column-gap: .8rem; padding: .9rem .95rem; border: 1px solid var(--line); border-radius: .8rem; background: var(--panel); }
+  .rules .mark { width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 1rem; color: #fff; background: var(--red); }
+  .rules .mark.ok { background: #2e9d5b; }
+  .rules .rule b { display: block; margin-bottom: .1rem; }
+  .rules .rule span.t { color: var(--text); }
+  .rules .rule .m { display: block; margin-top: .15rem; font-size: .86rem; color: var(--muted); }
+
   /* checklist */
   .check { display: grid; gap: .55rem; }
   .check label { display: flex; align-items: flex-start; gap: .8rem; padding: .8rem .9rem; border: 1px solid var(--line); border-radius: .8rem; background: var(--panel); font-size: .98rem; cursor: pointer; }
@@ -117,6 +126,7 @@
     <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.4"/></symbol>
     <symbol id="i-child" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M6 21v-4.5a6 6 0 0 1 12 0V21"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></symbol>
     <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.4v.1"/></symbol>
     <symbol id="i-car" viewBox="0 0 24 24"><path d="M3 14l1.8-5A2 2 0 0 1 6.7 7.6h10.6a2 2 0 0 1 1.9 1.4L21 14v4h-3v-2H6v2H3z"/><path d="M3 14h18"/><circle cx="7.5" cy="14" r=".6"/><circle cx="16.5" cy="14" r=".6"/></symbol>
     <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M3.5 10.5l6.5 1M20.5 10.5l-6.5 1M12 14v7"/></symbol>
@@ -150,6 +160,7 @@
     <button role="tab" data-tab="drive" aria-selected="true"><svg class="ico" aria-hidden="true"><use href="#i-wheel"/></svg><span lang="da">Kørsel</span><span lang="en">Drive</span></button>
     <button role="tab" data-tab="phone" aria-selected="false"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span lang="da">Telefon</span><span lang="en">Phone</span></button>
     <button role="tab" data-tab="car" aria-selected="false"><svg class="ico" aria-hidden="true"><use href="#i-car"/></svg><span lang="da">Bilen</span><span lang="en">The car</span></button>
+    <button role="tab" data-tab="park" aria-selected="false"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span lang="da">Parkering</span><span lang="en">Parking</span></button>
     <button role="tab" data-tab="return" aria-selected="false"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span lang="da">Aflever</span><span lang="en">Return</span></button>
     <button role="tab" data-tab="help" aria-selected="false"><svg class="ico" aria-hidden="true"><use href="#i-warn"/></svg><span lang="da">Hjælp</span><span lang="en">Help</span></button>
   </nav>
@@ -265,8 +276,8 @@
   <section class="panel" id="panel-car" role="tabpanel">
     <div class="card">
       <h2><svg class="ico"><use href="#i-fuel"/></svg><span lang="da">Brændstof</span><span lang="en">Fuel</span></h2>
-      <p lang="da"><b>Benzin 95. Aldrig diesel.</b> Tanken rummer 50 liter. Tank op til samme niveau som ved start.</p>
-      <p lang="en"><b>Petrol 95. Never diesel.</b> The tank holds 50 litres. Fill up to the same level as at the start.</p>
+      <p lang="da"><b>Benzin 95. Aldrig diesel.</b> Tanken rummer 50 liter. Tank op til samme niveau som ved start. <b>Shell</b> på Frederikssundsvej ligger få meter fra bilens plads.</p>
+      <p lang="en"><b>Petrol 95. Never diesel.</b> The tank holds 50 litres. Fill up to the same level as at the start. The <b>Shell</b> station on Frederikssundsvej is a few metres from the car&rsquo;s place.</p>
     </div>
 
     <div class="card">
@@ -293,6 +304,48 @@
         <li>Automatic gearbox (DSG, 7 speeds)</li>
         <li>5 doors and 5 seats</li>
       </ul>
+    </div>
+  </section>
+
+  <!-- ===================== PARKING ===================== -->
+  <section class="panel" id="panel-park" role="tabpanel">
+
+    <div class="leave">
+      <div class="kick" lang="da">Parkér rigtigt</div><div class="kick" lang="en">Park the right way</div>
+      <p class="big" lang="da">Parkér kun, <em>hvor det er tilladt.</em></p>
+      <p class="big" lang="en">Park only <em>where it is allowed.</em></p>
+      <p class="lead" lang="da">Parkeringsbøder er meget almindelige i vores område. Mange får en bøde, fordi de står 8 meter fra et kryds i stedet for 10.</p>
+      <p class="lead" lang="en">Parking fines are very common in our neighbourhood. Many people get a fine because they park 8 metres from a junction instead of 10.</p>
+    </div>
+
+    <div class="rules" lang="da">
+      <div class="rule"><div class="mark ok">&#10003;</div><div><b>Gratis pladser</b><span class="t">Sidegaderne parallelt med Frederikssundsvej har mange gratis pladser. Tjek altid skiltene.</span></div></div>
+    </div>
+    <div class="rules" lang="en">
+      <div class="rule"><div class="mark ok">&#10003;</div><div><b>Free spaces</b><span class="t">The side streets parallel to Frederikssundsvej have many free spaces. Always check the signs.</span></div></div>
+    </div>
+
+    <div class="group" lang="da">Parkér aldrig</div><div class="group" lang="en">Never park</div>
+
+    <div class="rules" lang="da">
+      <div class="rule"><div class="mark">&#10005;</div><div><b>Nærmere end 10 m fra et vejkryds</b><span class="t">Målt fra kanten af den tværgående vej, på begge sider af krydset.</span><span class="m">10 m er cirka 2 bilængder. Golfen er 4,6 m lang. 8 m giver en bøde.</span></div></div>
+      <div class="rule"><div class="mark">&#10005;</div><div><b>Ved et fodgængerfelt</b><span class="t">På feltet eller inden for 5 m før det.</span></div></div>
+      <div class="rule"><div class="mark">&#10005;</div><div><b>På privat område</b><span class="t">Se efter skilte om privat parkering. Det gælder også gårdspladser og private veje.</span></div></div>
+      <div class="rule"><div class="mark">&#10005;</div><div><b>I en betalingszone</b><span class="t">Hvis der er en p-automat eller et skilt om betaling, så find en anden plads.</span></div></div>
+      <div class="rule"><div class="mark">&#10005;</div><div><b>Foran en indkørsel eller port</b><span class="t">Eller på fortovet.</span></div></div>
+    </div>
+    <div class="rules" lang="en">
+      <div class="rule"><div class="mark">&#10005;</div><div><b>Closer than 10 m to a junction</b><span class="t">Measured from the edge of the crossing road, on both sides of the junction.</span><span class="m">10 m is about 2 car lengths. The Golf is 4.6 m long. 8 m gives a fine.</span></div></div>
+      <div class="rule"><div class="mark">&#10005;</div><div><b>At a pedestrian crossing</b><span class="t">On the crossing, or within 5 m before it.</span></div></div>
+      <div class="rule"><div class="mark">&#10005;</div><div><b>On private land</b><span class="t">Look for signs about private parking. This includes courtyards and private roads.</span></div></div>
+      <div class="rule"><div class="mark">&#10005;</div><div><b>In a paid zone</b><span class="t">If there is a parking meter or a sign about payment, find another space.</span></div></div>
+      <div class="rule"><div class="mark">&#10005;</div><div><b>In front of a driveway or gate</b><span class="t">Or on the pavement.</span></div></div>
+    </div>
+
+    <div class="card" style="margin-top:.9rem">
+      <h2><svg class="ico"><use href="#i-pin"/></svg><span lang="da">I tvivl?</span><span lang="en">In doubt?</span></h2>
+      <p lang="da">Parkér længere væk. Følg altid skiltene, også tidsbegrænsning. Bøder sendes videre til den, der har lejet bilen.</p>
+      <p lang="en">Park further away. Always follow the signs, also time limits. Fines are passed on to the person who rented the car.</p>
     </div>
   </section>
 
@@ -340,13 +393,13 @@
 
     <div class="group" lang="da">3 &middot; Afslut</div><div class="group" lang="en">3 &middot; Finish</div>
     <div class="check" lang="da">
-      <label><input type="checkbox"><span>Samme mængde benzin som ved start</span></label>
+      <label><input type="checkbox"><span>Samme mængde benzin som ved start. <b>Shell</b> på Frederikssundsvej ligger få meter fra bilens plads</span></label>
       <label><input type="checkbox"><span>Slet din telefon fra skærmen</span></label>
       <label><input type="checkbox"><span>Luk vinduer, sluk lys, og lås bilen</span></label>
       <label><input type="checkbox"><span>Tag fotos af bilen, og meld skader i GoMore-appen</span></label>
     </div>
     <div class="check" lang="en">
-      <label><input type="checkbox"><span>Same fuel level as at the start</span></label>
+      <label><input type="checkbox"><span>Same fuel level as at the start. The <b>Shell</b> station on Frederikssundsvej is a few metres from the car&rsquo;s place</span></label>
       <label><input type="checkbox"><span>Delete your phone from the screen</span></label>
       <label><input type="checkbox"><span>Close windows, lights off, and lock the car</span></label>
       <label><input type="checkbox"><span>Take photos of the car, and report damage in the GoMore app</span></label>
@@ -389,7 +442,7 @@
     </div>
   </section>
 
-  <div class="foot">VW Golf &middot; GoMore &middot; v4</div>
+  <div class="foot">VW Golf &middot; GoMore &middot; v5</div>
 </div>
 
 <script>
@@ -397,7 +450,7 @@
   var root = document.documentElement;
   var tabs = document.querySelectorAll('.tabs button');
   var panels = document.querySelectorAll('.panel');
-  var ids = ['drive', 'phone', 'car', 'return', 'help'];
+  var ids = ['drive', 'phone', 'car', 'park', 'return', 'help'];
 
   function url() {
     var q = new URLSearchParams(location.search);
