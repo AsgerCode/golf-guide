@@ -147,7 +147,7 @@
   </nav>
 
   <!-- ===================== DRIVE ===================== -->
-  <section class="panel on" id="drive" role="tabpanel">
+  <section class="panel on" id="panel-drive" role="tabpanel">
 
     <div class="card">
       <h2><svg class="ico"><use href="#i-gear"/></svg><span lang="da">Automatgear</span><span lang="en">Automatic gearbox</span></h2>
@@ -209,7 +209,7 @@
   </section>
 
   <!-- ===================== PHONE ===================== -->
-  <section class="panel" id="phone" role="tabpanel">
+  <section class="panel" id="panel-phone" role="tabpanel">
     <div class="card">
       <h2><svg class="ico"><use href="#i-phone"/></svg><span lang="da">Musik og navigation</span><span lang="en">Music and navigation</span></h2>
       <ol lang="da">
@@ -254,7 +254,7 @@
   </section>
 
   <!-- ===================== CAR ===================== -->
-  <section class="panel" id="car" role="tabpanel">
+  <section class="panel" id="panel-car" role="tabpanel">
     <div class="card">
       <h2><svg class="ico"><use href="#i-fuel"/></svg><span lang="da">Brændstof</span><span lang="en">Fuel</span></h2>
       <p lang="da"><b>Benzin 95. Aldrig diesel.</b> Tanken rummer 50 liter. Tank op til samme niveau som ved start.</p>
@@ -289,7 +289,7 @@
   </section>
 
   <!-- ===================== RETURN ===================== -->
-  <section class="panel" id="return" role="tabpanel">
+  <section class="panel" id="panel-return" role="tabpanel">
     <p class="muted" lang="da" style="margin-bottom:.8rem">Tryk på hvert punkt, når det er gjort.</p>
     <p class="muted" lang="en" style="margin-bottom:.8rem">Tap each item when it is done.</p>
 
@@ -316,7 +316,7 @@
   </section>
 
   <!-- ===================== HELP ===================== -->
-  <section class="panel" id="help" role="tabpanel">
+  <section class="panel" id="panel-help" role="tabpanel">
     <div class="sos">
       <h2><span lang="da">Fare for liv</span><span lang="en">Danger to life</span></h2>
       <p lang="da">Ring <b class="n112">112</b> med det samme.</p>
@@ -368,10 +368,13 @@
   function showTab(id, scroll) {
     if (ids.indexOf(id) < 0) id = 'drive';
     for (var i = 0; i < tabs.length; i++) tabs[i].setAttribute('aria-selected', tabs[i].getAttribute('data-tab') === id ? 'true' : 'false');
-    for (var j = 0; j < panels.length; j++) panels[j].classList.toggle('on', panels[j].id === id);
+    for (var j = 0; j < panels.length; j++) panels[j].classList.toggle('on', panels[j].id === 'panel-' + id);
     if (scroll) { var nav = document.querySelector('.tabs'); window.scrollTo({ top: Math.max(0, nav.offsetTop - 0), behavior: 'smooth' }); }
     sync();
   }
+
+  // always start at the top of the page
+  if ('scrollRestoration' in history) { try { history.scrollRestoration = 'manual'; } catch (e) {} }
 
   var u = url();
   var lang = (u.l === 'da' || u.l === 'en') ? u.l : ((navigator.language || '').toLowerCase().indexOf('da') === 0 ? 'da' : 'en');
@@ -381,6 +384,9 @@
   var sw = document.querySelectorAll('.switch button');
   for (var a = 0; a < sw.length; a++) sw[a].addEventListener('click', function () { setLang(this.getAttribute('data-set')); });
   for (var b = 0; b < tabs.length; b++) tabs[b].addEventListener('click', function () { showTab(this.getAttribute('data-tab'), true); });
+  window.scrollTo(0, 0);
+  window.addEventListener('load', function () { window.scrollTo(0, 0); setTimeout(function () { window.scrollTo(0, 0); }, 60); });
+  window.addEventListener('pageshow', function () { window.scrollTo(0, 0); });
 })();
 </script>
 </body>
