@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b1015">
+<title>Velkommen / Welcome &ndash; VW Golf</title>
+<style>
+  :root { --bg:#0b1015; --panel:#131a22; --panel2:#18212b; --line:#243040; --text:#dde4ea; --muted:#8b98a6;
+          --ink:#ffffff; --accent:#ff7a3d; --accent2:#ffb38a; --red:#e5484d; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--text);
+         background: var(--bg); line-height: 1.5; }
+  .wrap { max-width: 30rem; margin: 0 auto; min-height: 100vh; min-height: 100dvh; background: var(--bg); position: relative; }
+
+  /* language: show only the chosen language */
+  html[lang="da"] [lang="en"], html[lang="en"] [lang="da"] { display: none; }
+
+  /* ---------- header ---------- */
+  .top { padding: calc(1.2rem + env(safe-area-inset-top)) 1.3rem 1rem;
+         background: linear-gradient(180deg, #161f29 0%, var(--bg) 100%); position: relative; }
+  .top h1 { font-size: 2rem; font-weight: 300; letter-spacing: -.02em; color: var(--ink); line-height: 1.1; }
+  .top .sub { margin-top: .45rem; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .switch { position: absolute; top: calc(1rem + env(safe-area-inset-top)); right: 1.1rem; display: flex; border: 1px solid #33404f; border-radius: 2rem; overflow: hidden; }
+  .switch button { font: inherit; font-size: .74rem; letter-spacing: .08em; color: var(--muted); background: none; border: 0; padding: .45rem .75rem; cursor: pointer; }
+  html[lang="da"] .switch [data-set="da"], html[lang="en"] .switch [data-set="en"] { background: var(--accent); color: #1a0d05; font-weight: 700; }
+
+  .fuelbar { margin: .9rem 0 0; display: flex; align-items: center; gap: .7rem; padding: .7rem .9rem; border: 1px solid var(--line); border-radius: .8rem; background: var(--panel); }
+  .fuelbar .ico { width: 1.6rem; height: 1.6rem; flex: none; }
+  .fuelbar b { color: var(--ink); font-size: 1.05rem; }
+  .fuelbar b em { font-style: normal; color: var(--accent); }
+  .fuelbar small { display: block; font-size: .78rem; color: var(--muted); }
+
+  /* ---------- tabs ---------- */
+  .tabs { position: sticky; top: 0; z-index: 5; background: rgba(11,16,21,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+          border-bottom: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr); padding-top: env(safe-area-inset-top); }
+  .tabs button { font: inherit; background: none; border: 0; color: var(--muted); padding: .65rem .2rem .55rem; display: grid; justify-items: center; gap: .15rem;
+                 font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; position: relative; }
+  .tabs .ico { width: 1.35rem; height: 1.35rem; stroke: currentColor; }
+  .tabs button[aria-selected="true"] { color: var(--ink); }
+  .tabs button[aria-selected="true"] .ico { stroke: var(--accent); }
+  .tabs button[aria-selected="true"]::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: -1px; height: .17rem; border-radius: .2rem; background: var(--accent); }
+
+  /* ---------- panels ---------- */
+  .panel { display: none; padding: 1rem 1.1rem calc(2rem + env(safe-area-inset-bottom)); }
+  .panel.on { display: block; animation: fade .18s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: .9rem; padding: 1rem 1.05rem; margin-bottom: .8rem; }
+  .card h2 { display: flex; align-items: center; gap: .6rem; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); margin-bottom: .55rem; }
+  .card h2 .ico { width: 1.35rem; height: 1.35rem; }
+  .ico { stroke: var(--accent); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  p, li { font-size: .98rem; }
+  p + p, p + ul, ul + p { margin-top: .5rem; }
+  b { color: var(--ink); font-weight: 650; }
+  .muted { color: var(--muted); font-size: .88rem; }
+
+  ul { list-style: none; display: grid; gap: .5rem; }
+  li { padding-left: 1.05rem; position: relative; }
+  li::before { content: ""; position: absolute; left: 0; top: .62em; width: .4rem; height: .4rem; border-radius: 50%; background: var(--accent); }
+  ol { list-style: none; counter-reset: s; display: grid; gap: .6rem; }
+  ol li { padding-left: 2rem; counter-increment: s; }
+  ol li::before { content: counter(s); width: 1.35rem; height: 1.35rem; top: .08em; background: none; border: 1.5px solid var(--accent); color: var(--accent);
+                  font-size: .74rem; font-weight: 700; display: grid; place-items: center; }
+
+  .kbd { display: inline-block; min-width: 1.7rem; text-align: center; padding: .05rem .45rem; border: 1px solid #3a4a5c; border-bottom-width: 2px; border-radius: .4rem; background: var(--panel2); color: var(--ink); font-weight: 700; font-size: .9rem; }
+  .gears { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .2rem; }
+  .gears span { flex: 1 1 auto; text-align: center; padding: .4rem .2rem; border: 1px solid #33404f; border-radius: .5rem; background: var(--panel2); color: var(--ink); font-weight: 700; min-width: 2.6rem; }
+  .gears span small { display: block; font-weight: 400; font-size: .64rem; color: var(--muted); letter-spacing: .04em; }
+  .gears span.hot { border-color: var(--accent); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .2rem; }
+  .chips span { padding: .35rem .7rem; border-radius: 2rem; border: 1px solid #33404f; background: var(--panel2); font-size: .86rem; color: var(--text); }
+
+  .warn { border-color: #5a2a2d; background: linear-gradient(180deg, #1d1416, var(--panel)); }
+  .warn h2 .ico { stroke: var(--red); }
+  .dot { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-right: .45rem; vertical-align: -.05rem; }
+  .dot.r { background: var(--red); } .dot.y { background: #f2b01e; }
+
+  /* checklist */
+  .check { display: grid; gap: .55rem; }
+  .check label { display: flex; align-items: flex-start; gap: .8rem; padding: .8rem .9rem; border: 1px solid var(--line); border-radius: .8rem; background: var(--panel); font-size: .98rem; cursor: pointer; }
+  .check input { appearance: none; -webkit-appearance: none; flex: none; width: 1.5rem; height: 1.5rem; border: 1.7px solid #4a5a6c; border-radius: .45rem; margin-top: .05rem; display: grid; place-items: center; background: none; }
+  .check input:checked { background: var(--accent); border-color: var(--accent); }
+  .check input:checked::after { content: ""; width: .35rem; height: .7rem; border: solid #1a0d05; border-width: 0 .17rem .17rem 0; transform: rotate(45deg) translate(-.05rem, -.05rem); }
+  .check input:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-color: #4a5a6c; }
+
+  /* help */
+  .sos { border: 1px solid #6b2a2e; background: linear-gradient(180deg, #2a1517, #1a1013); border-radius: 1rem; padding: 1.2rem 1.1rem; margin-bottom: .8rem; }
+  .sos h2 { color: #ff9b9f; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: .5rem; }
+  .sos p { font-size: 1.05rem; }
+  .call { display: block; text-align: center; margin-top: .9rem; padding: .95rem 1rem; border-radius: .7rem; background: var(--red); color: #fff; font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+  .n112 { color: var(--accent2); font-weight: 700; }
+  .foot { text-align: center; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: #4f5c6a; padding: .5rem 1rem calc(1.4rem + env(safe-area-inset-bottom)); }
+</style>
+<noscript><style>html[lang="da"] [lang="en"], html[lang="en"] [lang="da"] { display: block; } .switch, .tabs { display: none; } .panel { display: block; }</style></noscript>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M4 20h11M7 8h5M14 9h2.5A1.5 1.5 0 0 1 18 10.5V16a1.5 1.5 0 0 0 3 0V9l-3-3"/></symbol>
+    <symbol id="i-cycle" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4h-4"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 8v8h2.2a4 4 0 0 0 0-8z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.4"/></symbol>
+    <symbol id="i-child" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M6 21v-4.5a6 6 0 0 1 12 0V21"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.4v.1"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M3 14l1.8-5A2 2 0 0 1 6.7 7.6h10.6a2 2 0 0 1 1.9 1.4L21 14v4h-3v-2H6v2H3z"/><path d="M3 14h18"/><circle cx="7.5" cy="14" r=".6"/><circle cx="16.5" cy="14" r=".6"/></symbol>
+    <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M3.5 10.5l6.5 1M20.5 10.5l-6.5 1M12 14v7"/></symbol>
+    <symbol id="i-light" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.5M12 16v.1"/></symbol>
+    <symbol id="i-road" viewBox="0 0 24 24"><path d="M8 3L4 21M16 3l4 18M12 4v3M12 10v4M12 17v3"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+  <header class="top">
+    <div class="switch" role="group" aria-label="Language / Sprog">
+      <button type="button" data-set="da">DA</button>
+      <button type="button" data-set="en">EN</button>
+    </div>
+    <h1 lang="da">Velkommen</h1><h1 lang="en">Welcome</h1>
+    <p class="sub" lang="da">VW Golf stationcar &middot; automatgear</p>
+    <p class="sub" lang="en">VW Golf estate &middot; automatic</p>
+
+    <div class="fuelbar">
+      <svg class="ico" aria-hidden="true"><use href="#i-fuel"/></svg>
+      <div>
+        <b lang="da">Benzin 95 &ndash; <em>aldrig diesel</em></b>
+        <b lang="en">Petrol 95 &ndash; <em>never diesel</em></b>
+        <small lang="da">Tank: 50 liter</small><small lang="en">Tank: 50 litres</small>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Menu">
+    <button role="tab" data-tab="drive" aria-selected="true"><svg class="ico" aria-hidden="true"><use href="#i-wheel"/></svg><span lang="da">Kørsel</span><span lang="en">Drive</span></button>
+    <button role="tab" data-tab="phone" aria-selected="false"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span lang="da">Telefon</span><span lang="en">Phone</span></button>
+    <button role="tab" data-tab="car" aria-selected="false"><svg class="ico" aria-hidden="true"><use href="#i-car"/></svg><span lang="da">Bilen</span><span lang="en">The car</span></button>
+    <button role="tab" data-tab="return" aria-selected="false"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span lang="da">Aflever</span><span lang="en">Return</span></button>
+    <button role="tab" data-tab="help" aria-selected="false"><svg class="ico" aria-hidden="true"><use href="#i-warn"/></svg><span lang="da">Hjælp</span><span lang="en">Help</span></button>
+  </nav>
+
+  <!-- ===================== DRIVE ===================== -->
+  <section class="panel on" id="drive" role="tabpanel">
+
+    <div class="card">
+      <h2><svg class="ico"><use href="#i-gear"/></svg><span lang="da">Automatgear</span><span lang="en">Automatic gearbox</span></h2>
+      <div class="gears"><span>P<small>park</small></span><span>R<small>reverse</small></span><span>N<small>neutral</small></span><span class="hot">D<small>drive</small></span><span>S<small>sport</small></span></div>
+      <ul lang="da" style="margin-top:.8rem">
+        <li>Træd på bremsen for at komme ud af <b>P</b>.</li>
+        <li>Kør i <b>D</b>. <b>S</b> er sport og bruger mere benzin.</li>
+        <li>Hold foden på bremsen, når bilen holder stille.</li>
+      </ul>
+      <ul lang="en" style="margin-top:.8rem">
+        <li>Press the brake pedal to leave <b>P</b>.</li>
+        <li>Drive in <b>D</b>. <b>S</b> is sport and uses more fuel.</li>
+        <li>Keep your foot on the brake when you stop.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><svg class="ico"><use href="#i-check"/></svg>Auto Hold</h2>
+      <p lang="da">Tryk på knappen <span class="kbd">AUTO HOLD</span> ved siden af P-knappen. Et lys viser, at den er tændt. Bilen holder selv bremsen, når du stopper i kø eller på en bakke. Tryk på speederen for at køre videre.</p>
+      <p lang="en">Press the <span class="kbd">AUTO HOLD</span> button next to the P button. A light shows that it is on. The car holds the brake when you stop in a queue or on a hill. Press the accelerator to drive on.</p>
+    </div>
+
+    <div class="card">
+      <h2><svg class="ico"><use href="#i-cycle"/></svg>Start/Stop</h2>
+      <p lang="da">Motoren kan stoppe ved rødt lys. Det er normalt. Tryk på speederen, så starter den igen. Uden Auto Hold: slip bremsen.</p>
+      <p lang="en">The engine can stop at a red light. This is normal. Press the accelerator, and it starts again. Without Auto Hold: release the brake.</p>
+    </div>
+
+    <div class="card">
+      <h2><svg class="ico"><use href="#i-wheel"/></svg><span lang="da">Parkering</span><span lang="en">Parking</span></h2>
+      <p lang="da">Vælg <b>P</b>, og træk i <span class="kbd">P</span>-knappen for at sætte håndbremsen. Den slipper, når du kører væk med sikkerhedsselen spændt.</p>
+      <p lang="en">Select <b>P</b>, and pull the <span class="kbd">P</span> button to set the parking brake. It releases when you drive away with your seat belt on.</p>
+    </div>
+
+    <div class="card">
+      <h2><svg class="ico"><use href="#i-cam"/></svg><span lang="da">Bakkamera og sensorer</span><span lang="en">Rear camera and sensors</span></h2>
+      <p lang="da">Kameraet tænder, når du bakker. Sensorerne sidder bagpå og bipper, når noget er tæt på. Kig også i spejlene.</p>
+      <p lang="en">The camera turns on when you reverse. The sensors are at the rear and beep when something is close. Also look in the mirrors.</p>
+    </div>
+
+    <div class="card">
+      <h2><svg class="ico"><use href="#i-light"/></svg><span lang="da">Advarselslamper</span><span lang="en">Warning lights</span></h2>
+      <ul lang="da">
+        <li><span class="dot r"></span><b>Rød:</b> stands bilen sikkert, sluk motoren, og kontakt GoMore.</li>
+        <li><span class="dot y"></span><b>Gul:</b> kør forsigtigt, og meld det til GoMore efter turen.</li>
+      </ul>
+      <ul lang="en">
+        <li><span class="dot r"></span><b>Red:</b> stop safely, switch off the engine, and contact GoMore.</li>
+        <li><span class="dot y"></span><b>Yellow:</b> drive carefully, and tell GoMore after the trip.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><svg class="ico"><use href="#i-road"/></svg><span lang="da">Fartgrænser i Danmark</span><span lang="en">Speed limits in Denmark</span></h2>
+      <div class="chips"><span lang="da">By 50</span><span lang="en">Town 50</span><span lang="da">Landevej 80</span><span lang="en">Country road 80</span><span lang="da">Motorvej 130</span><span lang="en">Motorway 130</span></div>
+      <p class="muted" lang="da" style="margin-top:.6rem">Følg altid skiltene. Nogle steder er grænsen lavere.</p>
+      <p class="muted" lang="en" style="margin-top:.6rem">Always follow the signs. In some places the limit is lower.</p>
+    </div>
+  </section>
+
+  <!-- ===================== PHONE ===================== -->
+  <section class="panel" id="phone" role="tabpanel">
+    <div class="card">
+      <h2><svg class="ico"><use href="#i-phone"/></svg><span lang="da">Musik og navigation</span><span lang="en">Music and navigation</span></h2>
+      <ol lang="da">
+        <li>Tænd Bluetooth på din telefon.</li>
+        <li>Par din telefon med bilens skærm.</li>
+        <li>Vent, til <b>CarPlay</b> (iPhone) eller <b>Android Auto</b> starter.</li>
+        <li>Brug dine egne apps, for eksempel Spotify, Waze eller Google Maps.</li>
+      </ol>
+      <ol lang="en">
+        <li>Turn on Bluetooth on your phone.</li>
+        <li>Pair your phone with the screen of the car.</li>
+        <li>Wait until <b>CarPlay</b> (iPhone) or <b>Android Auto</b> starts.</li>
+        <li>Use your own apps, for example Spotify, Waze or Google Maps.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2><svg class="ico"><use href="#i-phone"/></svg><span lang="da">Det virker ikke?</span><span lang="en">It does not work?</span></h2>
+      <ul lang="da">
+        <li>Sluk Bluetooth på telefonen, og tænd det igen.</li>
+        <li>Brug et USB-kabel i stedet for trådløs forbindelse.</li>
+        <li>Nogle Android-telefoner virker kun med kabel.</li>
+      </ul>
+      <ul lang="en">
+        <li>Switch Bluetooth off and on again on your phone.</li>
+        <li>Use a USB cable instead of a wireless connection.</li>
+        <li>Some Android phones work only with a cable.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><svg class="ico"><use href="#i-phone"/></svg><span lang="da">Radio</span><span lang="en">Radio</span></h2>
+      <p lang="da">Skærmen har også FM-radio og DAB+. Log ikke ind på Google, Spotify eller andre konti på selve skærmen.</p>
+      <p lang="en">The screen also has FM radio and DAB+. Do not sign in to Google, Spotify or other accounts on the screen itself.</p>
+    </div>
+
+    <div class="card">
+      <h2><svg class="ico"><use href="#i-check"/></svg><span lang="da">Når du er færdig</span><span lang="en">When you finish</span></h2>
+      <p lang="da">Slet din telefon fra listen over Bluetooth-enheder på skærmen. Så er dine kontakter og din opkaldshistorik væk.</p>
+      <p lang="en">Delete your phone from the Bluetooth list on the screen. Then your contacts and call history are gone.</p>
+    </div>
+  </section>
+
+  <!-- ===================== CAR ===================== -->
+  <section class="panel" id="car" role="tabpanel">
+    <div class="card">
+      <h2><svg class="ico"><use href="#i-fuel"/></svg><span lang="da">Brændstof</span><span lang="en">Fuel</span></h2>
+      <p lang="da"><b>Benzin 95. Aldrig diesel.</b> Tanken rummer 50 liter. Tank op til samme niveau som ved start.</p>
+      <p lang="en"><b>Petrol 95. Never diesel.</b> The tank holds 50 litres. Fill up to the same level as at the start.</p>
+    </div>
+
+    <div class="card">
+      <h2><svg class="ico"><use href="#i-child"/></svg><span lang="da">Børn</span><span lang="en">Children</span></h2>
+      <p lang="da"><b>Isofix</b> sidder på de to yderste sæder bagi. Medbring din egen autostol.</p>
+      <p lang="en"><b>Isofix</b> is on the two outer rear seats. Bring your own child seat.</p>
+    </div>
+
+    <div class="card">
+      <h2><svg class="ico"><use href="#i-car"/></svg><span lang="da">Udstyr</span><span lang="en">Equipment</span></h2>
+      <div class="chips" lang="da"><span>Automatgear</span><span>Fartpilot</span><span>Fartbegrænser</span><span>2-zone klima</span><span>Sædevarme</span><span>El-ruder</span><span>Varme i sidespejle</span><span>Tågelygter</span><span>Auto Hold</span><span>Start/Stop</span><span>Bagagerumsdæk</span></div>
+      <div class="chips" lang="en"><span>Automatic</span><span>Cruise control</span><span>Speed limiter</span><span>2-zone climate</span><span>Seat heating</span><span>Electric windows</span><span>Heated mirrors</span><span>Fog lights</span><span>Auto Hold</span><span>Start/Stop</span><span>Boot cover</span></div>
+    </div>
+
+    <div class="card">
+      <h2><svg class="ico"><use href="#i-car"/></svg><span lang="da">Om bilen</span><span lang="en">About the car</span></h2>
+      <ul lang="da">
+        <li>VW Golf Variant 1.4 TSI, 122 hk, årgang 2014</li>
+        <li>Automatgear (DSG, 7 trin)</li>
+        <li>5 døre og 5 pladser</li>
+      </ul>
+      <ul lang="en">
+        <li>VW Golf Variant 1.4 TSI, 122 hp, model year 2014</li>
+        <li>Automatic gearbox (DSG, 7 speeds)</li>
+        <li>5 doors and 5 seats</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== RETURN ===================== -->
+  <section class="panel" id="return" role="tabpanel">
+    <p class="muted" lang="da" style="margin-bottom:.8rem">Tryk på hvert punkt, når det er gjort.</p>
+    <p class="muted" lang="en" style="margin-bottom:.8rem">Tap each item when it is done.</p>
+
+    <div class="check" lang="da">
+      <label><input type="checkbox"><span>Samme mængde benzin som ved start</span></label>
+      <label><input type="checkbox"><span>Slet din telefon fra skærmen</span></label>
+      <label><input type="checkbox"><span>Tag dine ting og dit affald med</span></label>
+      <label><input type="checkbox"><span>Luk vinduer, sluk lys, og lås bilen</span></label>
+      <label><input type="checkbox"><span>Tag fotos af bilen, og meld skader i GoMore-appen</span></label>
+    </div>
+    <div class="check" lang="en">
+      <label><input type="checkbox"><span>Same fuel level as at the start</span></label>
+      <label><input type="checkbox"><span>Delete your phone from the screen</span></label>
+      <label><input type="checkbox"><span>Take your things and rubbish with you</span></label>
+      <label><input type="checkbox"><span>Close windows, lights off, and lock the car</span></label>
+      <label><input type="checkbox"><span>Take photos of the car, and report damage in the GoMore app</span></label>
+    </div>
+
+    <div class="card" style="margin-top:.9rem">
+      <h2><svg class="ico"><use href="#i-road"/></svg><span lang="da">Bøder</span><span lang="en">Fines</span></h2>
+      <p lang="da">Bøder for parkering og fart sendes videre til den, der har lejet bilen.</p>
+      <p lang="en">Fines for parking and speeding are passed on to the person who rented the car.</p>
+    </div>
+  </section>
+
+  <!-- ===================== HELP ===================== -->
+  <section class="panel" id="help" role="tabpanel">
+    <div class="sos">
+      <h2><span lang="da">Fare for liv</span><span lang="en">Danger to life</span></h2>
+      <p lang="da">Ring <b class="n112">112</b> med det samme.</p>
+      <p lang="en">Call <b class="n112">112</b> at once.</p>
+      <a class="call" href="tel:112"><span lang="da">Ring 112</span><span lang="en">Call 112</span></a>
+    </div>
+
+    <div class="card warn">
+      <h2><svg class="ico"><use href="#i-warn"/></svg><span lang="da">Uheld eller problemer</span><span lang="en">Accident or problem</span></h2>
+      <ol lang="da">
+        <li>Stands bilen sikkert, og tænd havariblinket.</li>
+        <li>Tag fotos af skaden og stedet.</li>
+        <li>Kontakt <b>GoMore</b> i GoMore-appen. Alt bliver håndteret der.</li>
+      </ol>
+      <ol lang="en">
+        <li>Stop the car safely, and turn on the hazard lights.</li>
+        <li>Take photos of the damage and the place.</li>
+        <li>Contact <b>GoMore</b> in the GoMore app. They handle everything there.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2><svg class="ico"><use href="#i-light"/></svg><span lang="da">Rød lampe</span><span lang="en">Red warning light</span></h2>
+      <p lang="da">Stands bilen sikkert, sluk motoren, og kontakt GoMore i appen.</p>
+      <p lang="en">Stop the car safely, switch off the engine, and contact GoMore in the app.</p>
+    </div>
+  </section>
+
+  <div class="foot">VW Golf &middot; GoMore</div>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var tabs = document.querySelectorAll('.tabs button');
+  var panels = document.querySelectorAll('.panel');
+  var ids = ['drive', 'phone', 'car', 'return', 'help'];
+
+  function url() {
+    var q = new URLSearchParams(location.search);
+    return { l: q.get('l'), t: (location.hash || '').replace('#', '') };
+  }
+  function sync() {
+    var q = '?l=' + root.getAttribute('lang');
+    var cur = document.querySelector('.tabs [aria-selected="true"]').getAttribute('data-tab');
+    try { history.replaceState(null, '', q + '#' + cur); } catch (e) {}
+  }
+  function setLang(l) { root.setAttribute('lang', l); sync(); }
+  function showTab(id, scroll) {
+    if (ids.indexOf(id) < 0) id = 'drive';
+    for (var i = 0; i < tabs.length; i++) tabs[i].setAttribute('aria-selected', tabs[i].getAttribute('data-tab') === id ? 'true' : 'false');
+    for (var j = 0; j < panels.length; j++) panels[j].classList.toggle('on', panels[j].id === id);
+    if (scroll) { var nav = document.querySelector('.tabs'); window.scrollTo({ top: Math.max(0, nav.offsetTop - 0), behavior: 'smooth' }); }
+    sync();
+  }
+
+  var u = url();
+  var lang = (u.l === 'da' || u.l === 'en') ? u.l : ((navigator.language || '').toLowerCase().indexOf('da') === 0 ? 'da' : 'en');
+  root.setAttribute('lang', lang);
+  showTab(u.t || 'drive', false);
+
+  var sw = document.querySelectorAll('.switch button');
+  for (var a = 0; a < sw.length; a++) sw[a].addEventListener('click', function () { setLang(this.getAttribute('data-set')); });
+  for (var b = 0; b < tabs.length; b++) tabs[b].addEventListener('click', function () { showTab(this.getAttribute('data-tab'), true); });
+})();
+</script>
+</body>
+</html>
