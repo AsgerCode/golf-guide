@@ -11,8 +11,8 @@
   :root { --bg:#0b1015; --panel:#131a22; --panel2:#18212b; --line:#243040; --text:#dde4ea; --muted:#8b98a6;
           --ink:#ffffff; --accent:#ff7a3d; --accent2:#ffb38a; --red:#e5484d; }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html { -webkit-text-size-adjust: 100%; background: var(--bg); }
-  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--text);
+  html { -webkit-text-size-adjust: 100%; background: var(--bg); scroll-behavior: auto; overflow-anchor: none; }
+  body { overflow-anchor: none; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--text);
          background: var(--bg); line-height: 1.5; }
   .wrap { max-width: 30rem; margin: 0 auto; min-height: 100vh; min-height: 100dvh; background: var(--bg); position: relative; }
 
@@ -345,7 +345,7 @@
     </div>
   </section>
 
-  <div class="foot">VW Golf &middot; GoMore</div>
+  <div class="foot">VW Golf &middot; GoMore &middot; v3</div>
 </div>
 
 <script>
@@ -359,11 +359,7 @@
     var q = new URLSearchParams(location.search);
     return { l: q.get('l'), t: (location.hash || '').replace('#', '') };
   }
-  function sync() {
-    var q = '?l=' + root.getAttribute('lang');
-    var cur = document.querySelector('.tabs [aria-selected="true"]').getAttribute('data-tab');
-    try { history.replaceState(null, '', q + '#' + cur); } catch (e) {}
-  }
+  function sync() { /* the address is never changed */ }
   function setLang(l) { root.setAttribute('lang', l); sync(); }
   function showTab(id, scroll) {
     if (ids.indexOf(id) < 0) id = 'drive';
@@ -384,9 +380,18 @@
   var sw = document.querySelectorAll('.switch button');
   for (var a = 0; a < sw.length; a++) sw[a].addEventListener('click', function () { setLang(this.getAttribute('data-set')); });
   for (var b = 0; b < tabs.length; b++) tabs[b].addEventListener('click', function () { showTab(this.getAttribute('data-tab'), true); });
+  // keep the page at the top until the visitor touches it
+  var touched = false, until = Date.now() + 2500;
+  function mark() { touched = true; }
+  ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach(function (ev) { window.addEventListener(ev, mark, { passive: true, once: true }); });
+  function lock() {
+    if (!touched && window.scrollY > 0) window.scrollTo(0, 0);
+    if (!touched && Date.now() < until) requestAnimationFrame(lock);
+  }
   window.scrollTo(0, 0);
-  window.addEventListener('load', function () { window.scrollTo(0, 0); setTimeout(function () { window.scrollTo(0, 0); }, 60); });
-  window.addEventListener('pageshow', function () { window.scrollTo(0, 0); });
+  lock();
+  window.addEventListener('load', function () { until = Date.now() + 1500; lock(); });
+  window.addEventListener('pageshow', function () { touched = false; until = Date.now() + 1500; window.scrollTo(0, 0); lock(); });
 })();
 </script>
 </body>
